@@ -1,9 +1,5 @@
 <template>
-  <!-- ============================================================
-       ACORDEÃO — Seções expansíveis/colapsáveis (FAQ)
-       Recebe: items (Array de { title, content })
-       Comportamento: apenas um item aberto por vez
-  ============================================================ -->
+  <!-- Acordeão com apenas um item aberto por vez; recebe items[] -->
   <div class="accordion" role="list">
     <div
       v-for="(item, index) in items"
@@ -74,12 +70,7 @@ export default {
   },
 
   methods: {
-    /**
-     * Alterna o item clicado.
-     * Se o item clicado já está aberto, fecha (activeIndex → null).
-     * Caso contrário, abre o item e fecha qualquer outro aberto.
-     * @param {number} index - índice do item clicado
-     */
+    // Alterna o item: fecha se já aberto, abre e fecha o anterior caso contrário
     toggle(index) {
       this.activeIndex = this.activeIndex === index ? null : index
       // Emite evento para o pai saber qual item está ativo

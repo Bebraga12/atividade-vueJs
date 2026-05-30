@@ -1,8 +1,5 @@
 <template>
-  <!-- ============================================================
-       BARRA DE PROGRESSO — Indicador visual de 0 a 100%
-       Props:  value (0-100), label, color, showLabel, animated
-  ============================================================ -->
+  <!-- Barra de progresso de 0 a 100%; suporta animação e múltiplas cores -->
   <div class="progress-wrapper">
     <!-- Rótulo superior -->
     <div v-if="label || showLabel" class="progress-meta">
@@ -50,10 +47,7 @@ export default {
       type: String,
       default: '',
     },
-    /**
-     * Cor da barra.
-     * Valores aceitos: 'primary' | 'success' | 'warning' | 'error' | 'info'
-     */
+    // Cor da barra: 'primary' | 'success' | 'warning' | 'error' | 'info' | 'auto'
     color: {
       type: String,
       default: 'primary',
@@ -81,10 +75,7 @@ export default {
       return Math.min(100, Math.max(0, this.value))
     },
 
-    /**
-     * Cor dinâmica com base no valor quando color='auto',
-     * ou usa a cor passada via prop.
-     */
+    // Resolve cor automática por valor quando color='auto', senão usa a prop
     resolvedColor() {
       if (this.color !== 'auto') return this.color
       if (this.clampedValue >= 80) return 'success'

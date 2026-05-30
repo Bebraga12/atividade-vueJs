@@ -1,10 +1,5 @@
 <template>
-  <!-- ============================================================
-       NOTIFICAÇÃO TOAST — Mensagens temporárias de feedback
-       Gerencia uma fila de toasts; cada um some após `duration` ms.
-       Uso: chame this.$toast.show({ message, type, duration })
-            (serviço global injetado em App.vue via provide/inject)
-  ============================================================ -->
+  <!-- Exibe notificações temporárias em fila; cada toast some após `duration` ms -->
   <teleport to="body">
     <div class="toast-container" aria-live="polite" aria-atomic="false">
       <transition-group name="toast-slide" tag="div">
@@ -80,14 +75,7 @@ export default {
   },
 
   methods: {
-    /**
-     * Exibe um novo toast.
-     * @param {object} options
-     * @param {string} options.message   - Texto principal (obrigatório)
-     * @param {string} [options.title]   - Título em negrito
-     * @param {string} [options.type]    - 'success' | 'error' | 'warning' | 'info'
-     * @param {number} [options.duration]- Milissegundos até sumir (padrão: 4000)
-     */
+    // Exibe um novo toast e o remove automaticamente após a duração
     show({ message, title = '', type = 'info', duration = 4000 }) {
       const id = ++_uid
       const toast = { id, message, title, type, duration }
@@ -98,10 +86,7 @@ export default {
       setTimeout(() => this.dismiss(id), duration)
     },
 
-    /**
-     * Remove o toast pelo id.
-     * @param {number} id
-     */
+    // Remove o toast da fila pelo id
     dismiss(id) {
       const index = this.toasts.findIndex(t => t.id === id)
       if (index !== -1) this.toasts.splice(index, 1)

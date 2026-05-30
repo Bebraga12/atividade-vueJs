@@ -1,9 +1,5 @@
 <template>
-  <!-- ============================================================
-       ABAS (TABS) — Conteúdo organizado em painéis selecionáveis
-       Props:  tabs (Array de { id, label, content, icon? })
-       Emits:  tab-change(tabId)
-  ============================================================ -->
+  <!-- Painéis de conteúdo organizados em abas; emite tab-change ao trocar -->
   <div class="tabs-container">
 
     <!-- Lista de abas (nav) -->
@@ -58,10 +54,7 @@ export default {
   name: 'AppTabs',
 
   props: {
-    /**
-     * Array de abas.
-     * Cada item: { id: string, label: string, content: string, icon?: string }
-     */
+    // Array de abas: { id, label, content, icon? }
     tabs: {
       type: Array,
       required: true,
@@ -112,10 +105,7 @@ export default {
   },
 
   methods: {
-    /**
-     * Seleciona a aba clicada.
-     * @param {string} id - id da aba
-     */
+    // Ativa a aba pelo id e emite tab-change
     selectTab(id) {
       if (this.activeTab === id) return
       this.activeTab = id
@@ -123,10 +113,7 @@ export default {
       this.$nextTick(this.updateIndicator)
     },
 
-    /**
-     * Recalcula a posição e largura do indicador sublinhado
-     * com base no botão ativo no DOM.
-     */
+    // Recalcula posição e largura do indicador com base no botão ativo
     updateIndicator() {
       const activeBtn = this.$el.querySelector('.tab-btn--active')
       if (!activeBtn) return

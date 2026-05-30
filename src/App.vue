@@ -1,7 +1,5 @@
 <template>
-  <!-- ============================================================
-       APP.VUE — Componente raiz: orquestra todos os 6 componentes
-  ============================================================ -->
+  <!-- Componente raiz que orquestra os 6 componentes da aplicação -->
   <div id="app-root">
 
     <!-- ── CABEÇALHO / NAVEGAÇÃO ── -->
@@ -288,7 +286,7 @@ import AppTabs       from './components/AppTabs.vue'
 import AppDropdown   from './components/AppDropdown.vue'
 import AppToast      from './components/AppToast.vue'
 
-/** Dados de produtos fictícios para a listagem */
+// Dados de produtos fictícios para a listagem
 const PRODUCTS = [
   { id:  1, name: 'Smartphone Nova X12',   emoji: '📱', price: '2.499,90', description: 'Câmera 200MP, bateria 5000mAh, tela AMOLED 6.7".', badge: 'Novo',    badgeType: 'primary' },
   { id:  2, name: 'TechBook Pro X1',        emoji: '💻', price: '4.999,90', description: 'Intel Core Ultra 7, RAM 32GB, SSD 1TB, tela 15.6".', badge: 'Top',    badgeType: 'success', featured: true },
@@ -460,18 +458,18 @@ export default {
   },
 
   computed: {
-    /** Total de páginas com base nos produtos e itens por página */
+    // Total de páginas com base nos produtos e itens por página
     totalPages() {
       return Math.ceil(this.allProducts.length / this.itemsPerPage)
     },
 
-    /** Fatia de produtos da página atual */
+    // Fatia de produtos da página atual
     paginatedProducts() {
       const start = (this.currentPage - 1) * this.itemsPerPage
       return this.allProducts.slice(start, start + this.itemsPerPage)
     },
 
-    /** Atalho para o serviço de toasts (referência ao componente filho) */
+    // Atalho para o componente de toast via ref
     toast() {
       return this.$refs.toast
     },
@@ -579,9 +577,7 @@ export default {
 </script>
 
 <style>
-/* ============================================================
-   ESTILOS DO APP.VUE (não escopados — afetam slots/v-html)
-   ============================================================ */
+/* Estilos globais não escopados — afetam slots e v-html */
 
 /* ── Cabeçalho ── */
 .site-header {

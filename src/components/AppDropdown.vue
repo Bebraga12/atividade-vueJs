@@ -1,9 +1,5 @@
 <template>
-  <!-- ============================================================
-       MENU SUSPENSO (DROPDOWN) — Lista de opções revelada ao clicar
-       Props:  options (Array), label, placeholder, icon
-       Emits:  select(option)
-  ============================================================ -->
+  <!-- Menu suspenso; emite select com a opção escolhida -->
   <div class="dropdown" ref="dropdownEl" v-click-outside="close">
 
     <!-- Botão que abre/fecha o dropdown -->
@@ -83,10 +79,7 @@ export default {
   },
 
   props: {
-    /**
-     * Opções do menu.
-     * Cada item: { value, label, icon?, divider?, danger? }
-     */
+    // Opções do menu: { value, label, icon?, divider?, danger? }
     options: {
       type: Array,
       required: true,
@@ -148,12 +141,7 @@ export default {
       this.isOpen = false
     },
 
-    /**
-     * Seleciona uma opção e fecha o menu.
-     * Emite 'select' com o objeto da opção
-     * e 'update:modelValue' para suporte a v-model.
-     * @param {{ value, label }} option
-     */
+    // Seleciona opção, fecha menu e emite select e update:modelValue
     select(option) {
       if (option.divider) return
       this.selected = option.value

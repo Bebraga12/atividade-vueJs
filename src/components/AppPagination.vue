@@ -1,9 +1,5 @@
 <template>
-  <!-- ============================================================
-       PAGINAÇÃO — Navegação entre páginas
-       Props:  totalPages, currentPage, maxVisible
-       Emits:  page-change(pageNumber)
-  ============================================================ -->
+  <!-- Navegação entre páginas; emite page-change com o número da página -->
   <nav class="pagination" role="navigation" aria-label="Paginação">
 
     <!-- Botão Anterior -->
@@ -97,10 +93,7 @@ export default {
 
   // Computed properties para calcular o intervalo de páginas visíveis
   computed: {
-    /**
-     * Lista de páginas a exibir entre as reticências.
-     * Centraliza a página atual dentro do range maxVisible.
-     */
+    // Páginas a exibir entre as reticências, centralizando a atual no range
     visiblePages() {
       const half  = Math.floor(this.maxVisible / 2)
       let start   = Math.max(1, this.currentPage - half)
@@ -131,11 +124,7 @@ export default {
   },
 
   methods: {
-    /**
-     * Navega para a página indicada, se válida.
-     * Emite 'page-change' com o número da página.
-     * @param {number} page
-     */
+    // Navega para a página e emite page-change, ignorando valores inválidos
     goTo(page) {
       if (page < 1 || page > this.totalPages || page === this.currentPage) return
       this.$emit('page-change', page)
